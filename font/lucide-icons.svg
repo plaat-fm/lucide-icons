@@ -3,8 +3,8 @@
 <svg xmlns="http://www.w3.org/2000/svg">
 <metadata>Copyright (C) 2026 by original authors @ fontello.com</metadata>
 <defs>
-<font id="compass-icons" horiz-adv-x="1000" >
-<font-face font-family="compass-icons" font-weight="400" font-stretch="normal" units-per-em="1000" ascent="850" descent="-150" />
+<font id="lucide-icons" horiz-adv-x="1000" >
+<font-face font-family="lucide-icons" font-weight="400" font-stretch="normal" units-per-em="1000" ascent="850" descent="-150" />
 <missing-glyph horiz-adv-x="1000" />
 <glyph glyph-name="activity" unicode="&#xe038;" d="M367 807c-4 0-10-2-14-4-8-4-20-14-24-22-1-3-25-86-53-184-27-97-51-180-53-183-3-7-14-17-21-20-6-2-12-2-68-3l-62 0-6-3c-21-10-30-35-21-55 5-9 14-18 23-22 7-2 9-2 70-2 68 0 72 0 91 7 31 11 60 37 72 67 4 10 9 25 49 169 14 48 25 87 25 87 0 0 46-160 100-356 55-195 102-358 103-362 7-14 23-26 39-29 21-3 44 8 53 27 3 3 22 69 54 183 27 98 50 180 51 182 4 8 13 17 22 21l7 3 62 1c60 0 62 1 68 3 8 4 17 13 21 22 4 10 4 23 0 33-4 8-12 17-21 21l-6 3-64 0c-60 0-65 0-76-2-22-5-40-14-58-29-10-9-22-24-28-36-6-12-9-21-45-149-17-63-32-114-32-114 0 0-46 160-101 356-60 217-101 359-103 363-4 8-14 18-22 22-9 5-21 7-32 5" horiz-adv-x="1000" />
 
