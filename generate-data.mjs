@@ -19,7 +19,7 @@ const svgPath = path.join(packagePath, './svgs');
 const componentPath = path.join(packagePath, './components');
 
 const configData = {
-    name: 'compass-icons',
+    name: 'lucide-icons',
     css_prefix_text: 'icon-',
     css_use_suffix: false,
     hinting: false,
@@ -174,7 +174,7 @@ async function createPackageFile() {
 
     const newPackageData = {
         ...packageDataOther,
-        main: 'css/compass-icons.css',
+        main: 'css/lucide-icons.css',
         private: false,
     };
 

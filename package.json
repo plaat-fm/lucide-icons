@@ -1,12 +1,12 @@
 {
-    "name": "@mattermost/compass-icons",
+    "name": "@plaat-fm/lucide-icons",
     "version": "0.1.67",
     "private": true,
     "description": "",
-    "main": "build/css/compass-icons.css",
+    "main": "build/css/lucide-icons.css",
     "repository": {
         "type": "git",
-        "url": "https://github.com/mattermost/compass-icons"
+        "url": "https://github.com/plaat-fm/lucide-icons"
     },
     "scripts": {
         "start": "npm run build",
@@ -21,9 +21,9 @@
         "open:font": "fontello-cli open"
     },
     "keywords": [
-        "mattermost",
-        "compass",
-        "icons"
+        "lucide",
+        "icons",
+        "font"
     ],
     "author": "Mattermost",
     "license": "MIT",

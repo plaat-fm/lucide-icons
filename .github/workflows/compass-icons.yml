@@ -29,6 +29,8 @@ jobs:
                   mv fontello* fontello
                   mv fontello/demo.html fontello/index.html
                   cp ./build/IconGlyphs* ./fontello
+                  # gh-pages doubles as the installable package (github:plaat-fm/lucide-icons#gh-pages)
+                  cp ./build/package.json ./build/config.json ./fontello
             - name: Archive artifacts
               uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
               with:
