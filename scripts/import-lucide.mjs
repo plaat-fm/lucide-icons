@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
+import _ from 'lodash';
 import SVGPath from 'svgpath';
 
 const pkg = path.resolve(process.argv[2] || 'node_modules/lucide-static');
@@ -36,11 +37,22 @@ for (const [, attrs] of font.matchAll(/<glyph\b([^>]*?)\/>/gs)) {
 // Lucide keeps deprecated names as aliases sharing a codepoint. A font maps one
 // glyph per codepoint, so every name after the first on a codepoint gets its own
 // code in a separate private-use range, allocated in name order.
+//
+// Some aliases differ only in hyphenation (grid-3x3 / grid-3-x-3) and collapse to
+// the same component name in generate-data.mjs; only the shorter name is kept.
 const ALIAS_BASE = 0xf1000;
+const byComponent = new Map();
+for (const name of Object.keys(info)) {
+    const component = _.camelCase(name).toLowerCase();
+    const kept = byComponent.get(component);
+    if (!kept || name.length < kept.length || (name.length === kept.length && name < kept)) {
+        byComponent.set(component, name);
+    }
+}
 const seen = new Set();
 const entries = [];
 const aliases = [];
-for (const name of Object.keys(info).sort()) {
+for (const name of [...byComponent.values()].sort()) {
     const code = info[name].encodedCode.replace(/^\\/, '').toUpperCase();
     const d = outlines.get(code);
     if (!d) {
@@ -48,23 +60,23 @@ for (const name of Object.keys(info).sort()) {
         continue;
     }
     if (seen.has(code)) {
-        aliases.push({name, d});
+        aliases.push({ name, d });
     } else {
         seen.add(code);
-        entries.push({name, code, d});
+        entries.push({ name, code, d });
     }
 }
-aliases.forEach((alias, i) => entries.push({...alias, code: (ALIAS_BASE + i).toString(16).toUpperCase()}));
+aliases.forEach((alias, i) => entries.push({ ...alias, code: (ALIAS_BASE + i).toString(16).toUpperCase() }));
 
 const template = (d) =>
     '<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">' +
     '<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="24" height="24" viewBox="0 0 24 24">' +
     `<path d="${d}" /></svg>`;
 
-fs.rmSync(svgDir, {recursive: true, force: true});
+fs.rmSync(svgDir, { recursive: true, force: true });
 fs.mkdirSync(svgDir);
 
-for (const {name, code, d} of entries) {
+for (const { name, code, d } of entries) {
     const path24 = new SVGPath(d)
         .matrix([scale, 0, 0, -scale, 0, ascent * scale])
         .abs()
